@@ -3,8 +3,9 @@
 (() => {
   const I18N = {
     de: {
+      official: "OFFIZIELLE PERSÖNLICHE WEBSITE", siteHeading: "Projekte, Entwicklung & Communitys.", navProjects: "Projekte", navHosting: "Hosting",
       enterKicker: 'PERSONAL LINK HUB',
-      aboutKicker: 'DEIN ÜBERBLICK', aboutHeading: 'Ein persönlicher Ort für meine digitalen Projekte.', aboutDescription: 'MyLinks bündelt meine Projekte, Communities und technischen Interessen. Entdecke die Bereiche, erfahre woran ich mitarbeite und spring direkt zu den passenden Seiten.', aboutLive: 'Live aktualisiert',
+      aboutKicker: 'MEINE ARBEIT', aboutHeading: 'Über mich', aboutDescription: 'Ich arbeite an Discord-Bots, Websites und Community-Projekten. Hier findest du die Projekte und Dienste, an denen ich beteiligt bin.', aboutLive: 'Portfolio',
       welcomeTitle: 'Tommy',
       welcomeText: 'Klicken zum Eintreten & Musik starten',
       enter: 'Enter',
@@ -13,18 +14,16 @@
       theme: 'Darstellung',
       dark: 'Dunkel',
       light: 'Hell',
-      accent: 'Akzentfarbe',
       languageHint: 'Deutsch oder English',
       themeHint: 'Helles oder dunkles Design',
-      accentHint: 'Farbe der Highlights',
       infoProfileTitle: 'Profil & Discord-Status',
       infoProfileText: 'Zeigt mein Profil und meinen aktuellen Discord-Status direkt über Lanyard.',
       infoProjectsTitle: 'Projekte & Gaming',
       infoProjectsText: 'Ein Überblick über Projekte, Communities, meine Rolle und weiterführende Links.',
       infoMusicTitle: 'Musikplayer',
-      infoMusicText: 'Die Wiedergabe startet erst nach einem Klick auf „Enter“, da Browser Autoplay blockieren.',
+      infoMusicText: 'Die Musik startet über die Wiedergabetaste.',
       infoSettingsTitle: 'Persönliche Einstellungen',
-      infoSettingsText: 'Sprache, Darstellung und Akzentfarbe werden lokal in diesem Browser gespeichert.',
+      infoSettingsText: 'Sprache und Darstellung werden lokal in diesem Browser gespeichert.',
       roleTag: 'Developer & Builder',
       location: 'Österreich · Discord Bots & Gaming',
       noActivity: 'Keine aktive Aktivität',
@@ -40,8 +39,9 @@
       footer: 'Persönlicher Bereich · Lanyard-Status'
     },
     en: {
+      official: "OFFICIAL PERSONAL WEBSITE", siteHeading: "Projects, development & communities.", navProjects: "Projects", navHosting: "Hosting",
       enterKicker: 'PERSONAL LINK HUB',
-      aboutKicker: 'YOUR OVERVIEW', aboutHeading: 'One personal space for my digital projects.', aboutDescription: 'MyLinks brings together my projects, communities and technical interests. Explore each area, see what I am involved in and jump straight to useful links.', aboutLive: 'Live updates',
+      aboutKicker: 'MY WORK', aboutHeading: 'About me', aboutDescription: 'I work on Discord bots, websites and community projects. Below are the projects and services I am involved with.', aboutLive: 'Portfolio',
       welcomeTitle: 'Tommy',
       welcomeText: 'Click to enter & start music',
       enter: 'Enter',
@@ -50,18 +50,16 @@
       theme: 'Theme',
       dark: 'Dark',
       light: 'Light',
-      accent: 'Accent color',
       languageHint: 'German or English',
       themeHint: 'Light or dark appearance',
-      accentHint: 'Highlight color',
       infoProfileTitle: 'Profile & Discord presence',
       infoProfileText: 'Shows my profile and current Discord presence directly through Lanyard.',
       infoProjectsTitle: 'Projects & gaming',
       infoProjectsText: 'An overview of projects, communities, my role and useful links.',
       infoMusicTitle: 'Music player',
-      infoMusicText: 'Playback starts after clicking Enter because browsers block autoplay.',
+      infoMusicText: 'Use the play button to start music.',
       infoSettingsTitle: 'Personal settings',
-      infoSettingsText: 'Language, appearance and accent color are stored locally in this browser.',
+      infoSettingsText: 'Language and appearance are stored locally in this browser.',
       roleTag: 'Developer & Builder',
       location: 'Austria · Discord Bots & Gaming',
       noActivity: 'No active activity',
@@ -78,16 +76,17 @@
     }
   };
 
-  const ACCENTS = ['blue', 'violet', 'pink', 'green', 'orange'];
   const store = {
     get: (k) => { try { return localStorage.getItem('tl-' + k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem('tl-' + k, v); } catch {} }
   };
 
   function applyLang(lang) {
-    const next = lang === 'en' ? 'en' : 'de';
+    const next = lang === 'de' ? 'de' : 'en';
     store.set('lang', next);
     document.documentElement.lang = next;
+    const labels = { en: ['Info','Settings','Close','Music player','Play or pause music','Playback position','Mute','Volume'], de: ['Info','Einstellungen','Schließen','Musikplayer','Musik abspielen oder pausieren','Wiedergabeposition','Stummschalten','Lautstärke'] };
+    ['#info-button','#settings-button','#info-close','.audio-player','#audio-toggle','#audio-progress-bar','#audio-mute','#audio-volume'].forEach((selector,i)=>{const el=document.querySelector(selector); if(el){el.setAttribute('aria-label',labels[next][i]); if(el.hasAttribute('title')) el.title=labels[next][i];}});
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.dataset.i18n;
       if (I18N[next][k]) el.textContent = I18N[next][k];
@@ -108,18 +107,9 @@
     });
   }
 
-  function applyAccent(accent) {
-    const next = ACCENTS.includes(accent) ? accent : 'blue';
-    store.set('accent', next);
-    document.documentElement.setAttribute('data-accent', next);
-    document.querySelectorAll('[data-accent-opt]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.accentOpt === next));
-    });
-  }
 
   applyLang(store.get('lang') || document.documentElement.lang);
   applyTheme(store.get('theme') || document.documentElement.dataset.theme);
-  applyAccent(store.get('accent') || document.documentElement.dataset.accent);
   window.lucide?.createIcons();
 
   const welcome = document.getElementById('welcome-screen');
@@ -153,9 +143,7 @@
   document.querySelectorAll('[data-theme-opt]').forEach((b) => {
     b.addEventListener('click', () => applyTheme(b.dataset.themeOpt));
   });
-  document.querySelectorAll('[data-accent-opt]').forEach((b) => {
-    b.addEventListener('click', () => applyAccent(b.dataset.accentOpt));
-  });
+
 
   document.getElementById('refresh-btn')?.addEventListener('click', () => {
     window.MyLinksPresence?.refresh();
@@ -181,7 +169,10 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       settingsPanel?.classList.remove('open');
+      settingsPanel?.setAttribute('aria-hidden', 'true');
+      settingsBtn?.setAttribute('aria-expanded', 'false');
       infoOverlay?.classList.remove('open');
+      infoOverlay?.setAttribute('aria-hidden', 'true');
     }
   });
 })();
