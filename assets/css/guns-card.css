@@ -764,7 +764,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   height: clamp(150px, 22vw, 205px);
   background:
     linear-gradient(115deg, rgb(var(--a) / .38), rgba(10,18,32,.08)),
-    url("../images/serverixbanner.jpg") center 44% / cover no-repeat,
     linear-gradient(120deg, #172b4b, #101827 55%, #1d3150);
 }
 .banner-img { opacity: .84; }
