@@ -26,10 +26,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html[data-accent="violet"] { --a: 139 92 246; --a2: 167 139 250; }
-html[data-accent="pink"]   { --a: 236 72 153; --a2: 244 114 182; }
-html[data-accent="green"]  { --a: 16 185 129; --a2: 52 211 153; }
-html[data-accent="orange"] { --a: 249 115 22; --a2: 251 146 60; }
 
 html[data-theme="light"] {
   --bg: #edf2f8;
