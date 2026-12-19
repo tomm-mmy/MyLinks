@@ -161,7 +161,7 @@
       dot.title = label;
     }
 
-    const box = $('presence');
+    const box = $('presence-bar');
     if (box) {
       box.dataset.status = status;
       box.hidden = false;
@@ -218,6 +218,10 @@
         render(payload.data);
       } catch (error) {
         state.connected = false;
+        $('online-dot').dataset.status = 'unknown';
+        $('presence-status').textContent = lang() === 'en' ? 'Unavailable' : 'Nicht verfügbar';
+        $('presence-activity-text').textContent = '—';
+        $('presence-sync-meta').textContent = '';
         setConnection(false, `${tr('error')}${error?.message ? ` · ${error.message}` : ''}`);
         console.warn('[MyLinks] Lanyard request failed:', error);
       } finally {
@@ -228,8 +232,12 @@
   }
 
   const langObserver = new MutationObserver(() => {
-    if (state.lastData) {
+    if (state.connected && state.lastData) {
       render(state.lastData);
+      setConnection(true, tr('connected'));
+    } else {
+      setConnection(false, tr(state.request ? 'connecting' : 'error'));
+      $('presence-status').textContent = state.request ? tr('connecting') : (lang() === 'en' ? 'Unavailable' : 'Nicht verfügbar');
     }
   });
   langObserver.observe(document.documentElement, {
@@ -244,6 +252,10 @@
     }
   };
 
+  $('owner-avatar-img')?.addEventListener('error', (event) => {
+    const img = event.currentTarget;
+    if (!img.src.endsWith('/assets/images/profile.svg')) img.src = 'assets/images/profile.svg';
+  });
   refresh();
   setInterval(() => {
     if (!document.hidden) refresh();
