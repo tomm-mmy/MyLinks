@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark" data-accent="blue">
+<html lang="en" data-theme="dark" data-accent="blue">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070912">
-  <meta name="description" content="Tommy – persönliche Seite für Projekte, Communities, Gaming und Discord-Status.">
+  <meta name="description" content="Official personal website of Tommy. Projects, communities and Discord presence.">
   <title>Tommy – MyLinks</title>
   <script>
     (() => {
@@ -12,8 +12,7 @@
       const get = (k) => {
         try { return localStorage.getItem('tl-' + k); } catch { return null; }
       };
-      r.setAttribute('lang', get('lang') === 'en' ? 'en' : 'de');
-      r.setAttribute('data-accent', ['blue', 'violet', 'pink', 'green', 'orange'].includes(get('accent')) ? get('accent') : 'blue');
+      r.setAttribute('lang', get('lang') === 'de' ? 'de' : 'en');
       r.setAttribute('data-theme', get('theme') === 'light' ? 'light' : 'dark');
     })();
   </script>
@@ -23,8 +22,9 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/guns-card.css">
   <link rel="stylesheet" href="assets/css/audio-player.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
 </head>
-<body class="locked">
+<body>
   <div class="glass-backdrop" aria-hidden="true">
     <div class="orb orb-a"></div>
     <div class="orb orb-b"></div>
@@ -33,7 +33,7 @@
   </div>
 
   <!-- Top Controls -->
-  <header class="top-bar">
+  <header class="top-bar"><a class="site-brand" href="#top">Tommy<span> / MyLinks</span></a><nav class="site-nav" aria-label="Navigation"><a href="#sec-projects" data-i18n="navProjects">Projects</a><a href="#sec-hosting" data-i18n="navHosting">Hosting</a><div class="seg language-switch"><button type="button" class="seg-btn" data-lang-opt="en" aria-pressed="false">EN</button><button type="button" class="seg-btn" data-lang-opt="de" aria-pressed="false">DE</button></div></nav>
     <button class="glass-btn icon-only" id="info-button" type="button" aria-label="Info" title="Info">
       <i data-lucide="info"></i>
     </button>
@@ -62,35 +62,10 @@
           </div>
         </div>
 
-        <div class="setting-row">
-          <div class="setting-copy"><span data-i18n="accent">Akzentfarbe</span><small data-i18n="accentHint">Farbe der Highlights</small></div>
-          <div class="swatches">
-            <button type="button" class="swatch" data-accent-opt="blue" style="--sw:#3b82f6" aria-label="Blau"></button>
-            <button type="button" class="swatch" data-accent-opt="violet" style="--sw:#8b5cf6" aria-label="Violett"></button>
-            <button type="button" class="swatch" data-accent-opt="pink" style="--sw:#ec4899" aria-label="Pink"></button>
-            <button type="button" class="swatch" data-accent-opt="green" style="--sw:#10b981" aria-label="Grün"></button>
-            <button type="button" class="swatch" data-accent-opt="orange" style="--sw:#f97316" aria-label="Orange"></button>
-          </div>
-        </div>
+
       </div>
     </div>
   </header>
-
-  <!-- Click to Enter Overlay -->
-  <div class="enter-screen" id="welcome-screen">
-    <div class="enter-card">
-      <div class="enter-avatar-ring">
-        <img src="assets/images/profile.jpg" alt="Tommy" class="enter-avatar" id="enter-avatar-img">
-      </div>
-      <span class="enter-kicker" data-i18n="enterKicker">PERSONAL LINK HUB</span>
-      <h1 data-i18n="welcomeTitle">Tommy</h1>
-      <p data-i18n="welcomeText">Klicken zum Eintreten &amp; Musik starten</p>
-      <button class="enter-btn" id="enter-button" type="button">
-        <span data-i18n="enter">Enter</span>
-        <i data-lucide="arrow-right"></i>
-      </button>
-    </div>
-  </div>
 
   <!-- Info Modal -->
   <div class="modal-backdrop" id="info-overlay" aria-hidden="true">
@@ -105,17 +80,17 @@
         <div class="info-feature"><i data-lucide="user-round"></i><div><strong data-i18n="infoProfileTitle">Profil &amp; Discord-Status</strong><span data-i18n="infoProfileText">Zeigt mein Profil und – sofern die Bot-API erreichbar ist – meinen aktuellen Discord-Status.</span></div></div>
         <div class="info-feature"><i data-lucide="layers"></i><div><strong data-i18n="infoProjectsTitle">Projekte &amp; Gaming</strong><span data-i18n="infoProjectsText">Ein Überblick über Projekte, Communities, meine Rolle und weiterführende Links.</span></div></div>
         <div class="info-feature"><i data-lucide="music-2"></i><div><strong data-i18n="infoMusicTitle">Musikplayer</strong><span data-i18n="infoMusicText">Die Wiedergabe startet erst nach einem Klick auf „Enter“, da Browser Autoplay blockieren.</span></div></div>
-        <div class="info-feature"><i data-lucide="sliders-horizontal"></i><div><strong data-i18n="infoSettingsTitle">Persönliche Einstellungen</strong><span data-i18n="infoSettingsText">Sprache, Darstellung und Akzentfarbe werden lokal in diesem Browser gespeichert.</span></div></div>
+        <div class="info-feature"><i data-lucide="sliders-horizontal"></i><div><strong data-i18n="infoSettingsTitle">Persönliche Einstellungen</strong><span data-i18n="infoSettingsText">Sprache und Darstellung werden lokal in diesem Browser gespeichert.</span></div></div>
       </div>
       <p class="info-note" data-i18n="info2">MyLinks lädt keine Freundesliste. Externe Dienste wie Discord werden erst geöffnet, wenn du einen entsprechenden Link auswählst.</p>
     </div>
   </div>
 
   <!-- Main Glass Hub -->
-  <main class="hub-container">
+  <main class="hub-container" id="top">
+    <div class="site-intro"><span data-i18n="official">OFFICIAL PERSONAL WEBSITE</span><h2 data-i18n="siteHeading">Projects, development &amp; communities.</h2></div>
     <article class="glass-profile">
       <div class="profile-banner">
-        <img src="assets/images/serverixbanner.jpg" alt="Banner" class="banner-img">
         <div class="banner-scrim"></div>
         <div class="api-badge" id="api-status-pill" title="Verbindungsstatus zu Lanyard">
           <span class="api-dot" id="api-status-dot"></span>
@@ -126,7 +101,7 @@
       <div class="profile-content">
         <div class="profile-header">
           <div class="avatar-wrap">
-            <img src="assets/images/profile.jpg" alt="Tommy" class="profile-avatar" id="owner-avatar-img">
+            <img src="assets/images/profile.svg" alt="Tommy" class="profile-avatar" id="owner-avatar-img">
             <span class="status-ring" id="online-dot" data-status="offline" title="Offline"></span>
           </div>
 
@@ -162,7 +137,7 @@
 
             <div class="track-info">
               <div class="track-top">
-                <span class="track-title" id="track-title">Desperate [Copyright-Free]</span>
+                <span class="track-title" id="track-title">Desperate</span>
                 <span class="track-time" id="track-time">0:00 / 0:00</span>
               </div>
               <div class="track-artist" id="track-artist">NEFFEX &amp; TOKYO MACHINE · NCS</div>
