@@ -15,7 +15,6 @@ const T = {
         stCommunity: 'Community', stLive: 'Released', stTeam: 'In the team', stMember: 'Member', stHost: 'Host',
         openDiscord: 'Open Discord', joinDiscord: 'Join Discord', playRoblox: 'Play on Roblox', openWebsite: 'Open website',
         chRole: 'Channels', chHost: 'Host links', chLegal: 'Host legal',
-        website: 'Official website', status: 'Serverix status', whatsapp: 'Serverix WhatsApp channel',
         imprint: 'Legal notice', privacy: 'Privacy policy', terms: 'Terms',
         core: 'A server about 3D design and 3D printing that I run together with a friend. I lead the community, my buddy takes care of the 3D work.',
         coreMore: 'Core3D is all about 3D design and 3D printing. I look after the community and its growth, my buddy handles the 3D work. Stay up to date through Discord and YouTube.',
@@ -25,8 +24,6 @@ const T = {
         easMore: 'EAS is a roleplay project currently in development (V2). I am part of the team and help move it forward, while most of the building is done by others.',
         pavyan: 'We offer reliable vServers and root servers for game servers, websites and projects, with fast and friendly support.',
         pavyanMore: 'Pavyan provides vServers and root servers for game servers, websites and projects along with fast, friendly support. Check out the website or join the Discord.',
-        serverix: 'This is where I host my Discord bots. You can join the Serverix Discord.',
-        serverixMore: 'Serverix is the host where my Discord bots run. The links below belong to the host.',
         botsTitle: 'Coming soon', botsText: 'My public bots are still in the workshop. Once they are ready, you will find them here. Thanks for your patience!',
         gaming: 'Gaming', footer: 'Made with code & coffee.'
     },
@@ -43,8 +40,6 @@ const T = {
         secProjects: 'Meine Projekte', secGaming: 'Zocken', secHosting: 'Hosting', secBots: 'Meine öffentlichen Bots', secSkills: 'Was i so mach',
         stCommunity: 'Community', stLive: 'Online', stTeam: 'Im Team', stMember: 'Mitglied', stHost: 'Hoster',
         openDiscord: 'Discord öffnen', joinDiscord: 'Zum Discord', playRoblox: 'Auf Roblox zocken', openWebsite: 'Webseite öffnen',
-        chRole: 'Kanäle', chHost: 'Serverix Links', chLegal: 'Rechtliches von Serverix',
-        website: 'Offizielle Seitn', status: 'Serverix-Status', whatsapp: 'Serverix auf WhatsApp',
         imprint: 'Impressum', privacy: 'Datenschutz', terms: 'AGB',
         core: 'A Community rund um 3D Design und 3D Druck, die i mit am Freund betreib. I kümmer mi um die Leut und mei Spezl um die 3D-Arbeit.',
         coreMore: 'Bei Core3D geht’s um 3D Design und 3D Druck. I schau auf die Community und dass sie wächst, mei Spezl kümmert si ums 3D-Zeug. Auf Discord und YouTube gibt’s die neuesten Infos.',
@@ -54,8 +49,6 @@ const T = {
         easMore: 'EAS is ein Roleplay Projekt und grad in Entwicklung (V2). I bin im Team dabei und helf mit, beim Bauen packen hauptsächlich die anderen an.',
         pavyan: 'Wir bieten zuverlässige vServer und Root-Server für Gameserver, Websites und Projekte, mit schnellen und freundlichem Support.',
         pavyanMore: 'Pavyan stellt vServer und Root-Server für Gameserver, Websites und Projekte bereit und bietet schnellen, freundlichen Support. Alle Infos gibt es auf der Website und im Discord.',
-        serverix: 'Do laufen meine Discord-Bots. Wennst magst, schau beim Serverix Discord vorbei.',
-        serverixMore: 'Serverix is der Hoster, auf dem meine Discord Bots laufen. Die wichtigsten Links findest weiter unten.',
         botsTitle: 'Kommt no', botsText: 'Meine öffentlichen Bots sind grad noch in Arbeit. Sobald sie fertig sind, findest sie do. Danke fürs Warten!',
         gaming: 'Zocken', footer: 'Mit Code und Kaffee gmacht.'
     }
@@ -101,31 +94,6 @@ const SECTIONS = [
                 ]
             }
         ]
-    },
-    {
-        id: 'hosting', title: 'secHosting', cards: [{
-            id: 'serverix', name: 'Serverix', icon: 'server', tone: 'emerald', kicker: 'BOT HOSTING', sub: 'DISCORD · HOSTING',
-            status: 'stHost', cls: 'active', text: 'serverix', more: 'serverixMore', tags: ['Hosting', 'Discord Bots'],
-            links: [{ href: 'https://discord.gg/Et9a3bzH7v', label: 'joinDiscord', arrow: true }],
-            chips: [
-                {
-                    title: 'chHost',
-                    items: [
-                        { href: 'https://serverix.host/', label: 'website', icon: 'globe' },
-                        { href: 'https://status.serverix.host/', label: 'status', icon: 'heart-pulse' },
-                        { href: 'https://whatsapp.com/channel/0029VbCDpfH35fM0pUsaN91C', label: 'whatsapp', icon: 'messages-square' }
-                    ]
-                },
-                {
-                    title: 'chLegal',
-                    items: [
-                        { href: 'https://serverix.host/impressum', label: 'imprint', icon: 'building-2' },
-                        { href: 'https://serverix.host/datenschutz', label: 'privacy', icon: 'lock-keyhole' },
-                        { href: 'https://serverix.host/agb', label: 'terms', icon: 'file-signature' }
-                    ]
-                }
-            ]
-        }]
     },
     { id: 'bots', title: 'secBots', wip: true },
     { id: 'skills', title: 'secSkills', skills: true }
