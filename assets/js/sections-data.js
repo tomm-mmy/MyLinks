@@ -14,7 +14,7 @@
         {
           id: 'core3d',
           name: 'Core3D',
-          category: '3D-Druck & Design',
+          category: '3D-Druck & Design', categoryEn: '3D printing & design',
           statusDe: 'Aktiv',
           statusEn: 'Active',
           roleDe: 'Co-Leitung',
@@ -31,28 +31,6 @@
           links: [
             { label: 'Discord', url: 'https://discord.gg/33mb9W3KgB' },
             { label: 'YouTube', url: 'https://www.youtube.com/@Core3D_Print' }
-          ]
-        },
-        {
-          id: 'oktavstadt',
-          name: 'Oktavstadt',
-          category: 'Roblox Simulation',
-          statusDe: 'Live',
-          statusEn: 'Live',
-          roleDe: 'Team / Dev',
-          roleEn: 'Team / Dev',
-          platform: 'Roblox & Discord',
-          descDe: 'Roblox Projekt rund um Glockenläuten, Technik und aktive Community Sessions.',
-          descEn: 'Roblox project centered around bell mechanics, engineering and active sessions.',
-          meta: [
-            { labelDe: 'Engine', labelEn: 'Engine', valueDe: 'Roblox Studio', valueEn: 'Roblox Studio' },
-            { labelDe: 'Status', labelEn: 'Status', valueDe: 'Spielbar', valueEn: 'Playable' }
-          ],
-          detailsDe: 'Mitwirkung an Skripten, Systemen und Community-Struktur rund um Oktavstadt.',
-          detailsEn: 'Contributing to scripts, systems and community setup for Oktavstadt.',
-          links: [
-            { label: 'Discord', url: 'https://discord.gg/f9WwmEBtmE' },
-            { label: 'Roblox', url: 'https://www.roblox.com/de/games/105633432256999/Oktavstadt' }
           ]
         },
         {
@@ -88,32 +66,9 @@
       titleEn: 'Hosting',
       items: [
         {
-          id: 'serverix',
-          name: 'Serverix',
-          category: 'Bot-Hosting & Monitoring',
-          statusDe: 'Aktiv',
-          statusEn: 'Active',
-          roleDe: 'Nutzer',
-          roleEn: 'User',
-          platform: 'Web · Status · Discord',
-          descDe: 'Hosting-Umgebung für eigene Discord-Bots mit direktem Zugriff auf Statusseite und Support.',
-          descEn: 'Hosting stack for custom Discord bots with direct status page and support links.',
-          meta: [
-            { labelDe: 'Zweck', labelEn: 'Purpose', valueDe: 'Bot Runtime', valueEn: 'Bot Runtime' },
-            { labelDe: 'Telemetrie', labelEn: 'Telemetry', valueDe: 'Live Status', valueEn: 'Live Status' }
-          ],
-          detailsDe: 'Laufzeitumgebung für Bot-Prozesse und schnellen Check von Uptime und Ausfällen.',
-          detailsEn: 'Runtime environment for bot processes and quick uptime checks.',
-          links: [
-            { label: 'Website', url: 'https://serverix.host/' },
-            { label: 'Status', url: 'https://status.serverix.host/' },
-            { label: 'Discord', url: 'https://discord.gg/Et9a3bzH7v' }
-          ]
-        },
-        {
           id: 'pavyan',
           name: 'Pavyan',
-          category: 'vServer & Root-Server',
+          category: 'vServer & Root-Server', categoryEn: 'Virtual & dedicated servers',
           statusDe: 'Aktiv',
           statusEn: 'Active',
           roleDe: 'Mitglied',
@@ -204,7 +159,7 @@
 
         const cat = document.createElement('span');
         cat.className = 'data-category';
-        cat.textContent = item.category;
+        cat.textContent = lang === 'en' ? (item.categoryEn || item.category) : item.category;
 
         const status = document.createElement('span');
         status.className = 'data-status-pill';
@@ -271,9 +226,11 @@
         detailBtn.type = 'button';
         detailBtn.className = 'mini-btn detail-toggle';
         detailBtn.textContent = lang === 'en' ? 'More info' : 'Details';
+        detailBtn.setAttribute('aria-expanded', 'false');
         detailBtn.addEventListener('click', () => {
           const open = detailBox.hidden;
           detailBox.hidden = !open;
+          detailBtn.setAttribute('aria-expanded', String(open));
           detailBtn.textContent = open
             ? (lang === 'en' ? 'Less' : 'Weniger')
             : (lang === 'en' ? 'More info' : 'Details');
@@ -293,5 +250,4 @@
     render: renderSections
   };
 
-  renderSections();
 })();
