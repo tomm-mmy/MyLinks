@@ -5,7 +5,7 @@
     de: {
       official: "OFFIZIELLE PERSÖNLICHE WEBSITE", siteHeading: "Projekte, Entwicklung & Communitys.", navProjects: "Projekte", navHosting: "Hosting",
       enterKicker: 'PERSONAL LINK HUB',
-      aboutKicker: 'MEINE ARBEIT', aboutHeading: 'Über mich', aboutDescription: 'Ich arbeite an Discord-Bots, Websites und Community-Projekten. Hier findest du die Projekte und Dienste, an denen ich beteiligt bin.', aboutLive: 'Portfolio',
+      aboutKicker: 'MEINE ARBEIT', aboutHeading: 'Über mich', aboutDescription: 'Meine Schwerpunkte sind JavaScript, Discord-Entwicklung und Webprojekte.', aboutLive: 'Portfolio',
       welcomeTitle: 'Tommy',
       welcomeText: 'Klicken zum Eintreten & Musik starten',
       enter: 'Enter',
@@ -24,7 +24,7 @@
       infoMusicText: 'Die Musik startet über die Wiedergabetaste.',
       infoSettingsTitle: 'Persönliche Einstellungen',
       infoSettingsText: 'Sprache und Darstellung werden lokal in diesem Browser gespeichert.',
-      roleTag: 'Developer & Builder',
+      roleTag: 'Developer',
       location: 'Österreich · Discord Bots & Gaming',
       noActivity: 'Keine aktive Aktivität',
       bio: 'Ich baue Discord-Bots mit JavaScript, betreue Communities und setze eigene Web- und Gaming-Ideen um.',
@@ -41,7 +41,7 @@
     en: {
       official: "OFFICIAL PERSONAL WEBSITE", siteHeading: "Projects, development & communities.", navProjects: "Projects", navHosting: "Hosting",
       enterKicker: 'PERSONAL LINK HUB',
-      aboutKicker: 'MY WORK', aboutHeading: 'About me', aboutDescription: 'I work on Discord bots, websites and community projects. Below are the projects and services I am involved with.', aboutLive: 'Portfolio',
+      aboutKicker: 'MY WORK', aboutHeading: 'About me', aboutDescription: 'My main interests are JavaScript, Discord development and web projects.', aboutLive: 'Portfolio',
       welcomeTitle: 'Tommy',
       welcomeText: 'Click to enter & start music',
       enter: 'Enter',
@@ -60,7 +60,7 @@
       infoMusicText: 'Use the play button to start music.',
       infoSettingsTitle: 'Personal settings',
       infoSettingsText: 'Language and appearance are stored locally in this browser.',
-      roleTag: 'Developer & Builder',
+      roleTag: 'Developer',
       location: 'Austria · Discord Bots & Gaming',
       noActivity: 'No active activity',
       bio: 'I build Discord bots with JavaScript, run communities and turn web & gaming ideas into real projects.',
@@ -84,7 +84,7 @@
   function applyLang(lang) {
     const next = lang === 'de' ? 'de' : 'en';
     store.set('lang', next);
-    document.documentElement.lang = next;
+    if (document.documentElement.lang !== next) document.documentElement.lang = next;
     const labels = { en: ['Info','Settings','Close','Music player','Play or pause music','Playback position','Mute','Volume'], de: ['Info','Einstellungen','Schließen','Musikplayer','Musik abspielen oder pausieren','Wiedergabeposition','Stummschalten','Lautstärke'] };
     ['#info-button','#settings-button','#info-close','.audio-player','#audio-toggle','#audio-progress-bar','#audio-mute','#audio-volume'].forEach((selector,i)=>{const el=document.querySelector(selector); if(el){el.setAttribute('aria-label',labels[next][i]); if(el.hasAttribute('title')) el.title=labels[next][i];}});
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -95,7 +95,7 @@
       b.setAttribute('aria-pressed', String(b.dataset.langOpt === next));
     });
     window.MyLinksSections?.render();
-    window.MyLinksPresence?.rerender();
+
   }
 
   function applyTheme(theme) {
@@ -111,13 +111,6 @@
   applyLang(store.get('lang') || document.documentElement.lang);
   applyTheme(store.get('theme') || document.documentElement.dataset.theme);
   window.lucide?.createIcons();
-
-  const welcome = document.getElementById('welcome-screen');
-  document.getElementById('enter-button')?.addEventListener('click', () => {
-    document.body.classList.remove('locked');
-    welcome?.classList.add('hidden');
-    window.MyLinksAudio?.startPlayback();
-  }, { once: true });
 
   const settingsBtn = document.getElementById('settings-button');
   const settingsPanel = document.getElementById('settings-panel');
